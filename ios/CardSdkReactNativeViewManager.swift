@@ -32,6 +32,9 @@ class CardSdkReactNativeView : UIView {
     @objc var onError: RCTDirectEventBlock?
     @objc var onHeightChange: RCTDirectEventBlock?
     @objc var onChangeSaveCard: RCTDirectEventBlock?
+    @objc var onCanceledCallback: RCTDirectEventBlock?
+    @objc var onScannerClickCallback: RCTDirectEventBlock?
+    @objc var onThreeDSRedirect: RCTDirectEventBlock?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -141,5 +144,20 @@ extension CardSdkReactNativeView: TapCardViewDelegate {
         return
     }
     onChangeSaveCard(["data": enabled])
+  }
+
+  /// The payer backed out, ex closed the 3ds page. The card form keeps what was typed
+  func onCanceled() {
+    onCanceledCallback?([:])
+  }
+
+  /// The payer tapped the scan card button. The sdk opens the scanner itself
+  func onScannerClick() {
+    onScannerClickCallback?([:])
+  }
+
+  /// A 3ds page is about to open. The sdk shows it itself
+  func onThreeDSRedirect(data: String) {
+    onThreeDSRedirect?(["data": data])
   }
 }

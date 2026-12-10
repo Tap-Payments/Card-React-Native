@@ -396,6 +396,15 @@ callbacks that allows integrators to get notified from events fired from the `Ta
     /// Will be fired whenever the card element changes its height for your convience
     /// - Parameter height: The new needed height
     onHeightChange={(height) => {}}
+    /// Optional, iOS only for now. Will be fired whenever the customer cancels, ex backs out of the 3ds page.
+    /// The card form keeps what was typed. `onError` still fires as before
+    onCanceled={() => {}}
+    /// Optional, iOS only for now. Will be fired when the customer taps the scan card button.
+    /// The sdk opens the scanner itself, this only lets you know it happened
+    onScannerClick={() => {}}
+    /// Optional, iOS only for now. Will be fired when a 3ds page is about to open. The sdk shows it itself
+    /// - Parameter data: a JSON string, ex {"threeDsUrl":"...","redirectUrl":"...","keyword":"auth_payer","powered":true}
+    onThreeDSRedirect={(data: string) => {}}
 
 }
 ```

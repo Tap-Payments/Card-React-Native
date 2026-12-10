@@ -54,6 +54,12 @@ export interface ITapCardViewProps {
   onInvalidInput: (invalid: boolean) => void;
   onError: (error: object) => void;
   onChangeSaveCard: (saveCard: boolean) => void;
+  /** The payer backed out, ex closed the 3ds page. The card form keeps what was typed. iOS only for now */
+  onCanceled?: () => void;
+  /** The payer tapped the scan card button. The sdk opens the scanner itself. iOS only for now */
+  onScannerClick?: () => void;
+  /** A 3ds page is about to open, with its details as a json string. The sdk shows it itself. iOS only for now */
+  onThreeDSRedirect?: (data: string) => void;
 }
 
 export interface ITapCardViewNativeProps {
@@ -80,6 +86,11 @@ export interface ITapCardViewNativeProps {
   onChangeSaveCard: ({
     nativeEvent: { data },
   }: NativeSyntheticEvent<{ data: boolean }>) => void;
+  onCanceledCallback: () => void;
+  onScannerClickCallback: () => void;
+  onThreeDSRedirect: ({
+    nativeEvent: { data },
+  }: NativeSyntheticEvent<{ data: string }>) => void;
 }
 
 // UIManager.setLayoutAnimationEnabledExperimental &&
@@ -97,6 +108,9 @@ function TapCardView(
     onInvalidInput,
     onError,
     onChangeSaveCard,
+    onCanceled,
+    onScannerClick,
+    onThreeDSRedirect,
   }: ITapCardViewProps,
   ref: TapCardViewInputRef
 ) {
@@ -173,6 +187,20 @@ function TapCardView(
     onChangeSaveCard(data);
   };
 
+  const handleOnCanceled = () => {
+    onCanceled?.();
+  };
+
+  const handleOnScannerClick = () => {
+    onScannerClick?.();
+  };
+
+  const handleOnThreeDSRedirect = ({
+    nativeEvent: { data },
+  }: NativeSyntheticEvent<{ data: string }>) => {
+    onThreeDSRedirect?.(data);
+  };
+
   const iosConfig = useMemo(() => {
     // if (config?.features?.alternativeCardInputs.cardNFC !== undefined) {
     //   return {
@@ -213,6 +241,9 @@ function TapCardView(
         onInvalidInput={handleOnInvalidInput}
         onChangeSaveCard={handleOnChangeSaveCard}
         onError={handleOnError}
+        onCanceledCallback={handleOnCanceled}
+        onScannerClickCallback={handleOnScannerClick}
+        onThreeDSRedirect={handleOnThreeDSRedirect}
       />
     </View>
   );
