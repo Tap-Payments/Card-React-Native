@@ -124,7 +124,6 @@ function HomeScreen({ navigation }: Props) {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <View
-        // eslint-disable-next-line react-native/no-inline-styles
         style={{
           flex: 1,
           alignItems: 'center',
@@ -134,11 +133,12 @@ function HomeScreen({ navigation }: Props) {
         <TapCardView
           onSuccess={(tokenValue) => {
             setResponse(
-              `${response} \n =====onSuccessStart==== \n ${JSON.stringify(
-                tokenValue,
-                null,
-                2
-              )} \n =====onSuccessEnd===== \n`
+              (current) =>
+                `${current} \n =====onSuccessStart==== \n ${JSON.stringify(
+                  tokenValue,
+                  null,
+                  2
+                )} \n =====onSuccessEnd===== \n`
             );
           }}
           ref={testRef}
@@ -146,27 +146,31 @@ function HomeScreen({ navigation }: Props) {
           config={config}
           onChangeSaveCard={(cardSaved: boolean) => {
             setResponse(
-              `${response} \n =====cardSaved====  \n ${cardSaved} \n =====cardSaved===== \n`
+              (current) =>
+                `${current} \n =====cardSaved====  \n ${cardSaved} \n =====cardSaved===== \n`
             );
           }}
           onHeightChange={() => {}}
           onReady={() => {
             setResponse(
-              `${response} \n =====onReady==== \n onReady \n =====onReady===== \n`
+              (current) =>
+                `${current} \n =====onReady==== \n onReady \n =====onReady===== \n`
             );
           }}
           onFocus={() => {
             setResponse(
-              `${response} \n =====onFocus==== \n onFocus \n =====onFocus===== \n`
+              (current) =>
+                `${current} \n =====onFocus==== \n onFocus \n =====onFocus===== \n`
             );
           }}
           onBinIdentification={(binIdentification: Object) => {
             setResponse(
-              `${response} \n =====onBinIdentificationStart==== \n ${JSON.stringify(
-                binIdentification,
-                null,
-                2
-              )} \n =====onBinIdentificationEnd===== \n`
+              (current) =>
+                `${current} \n =====onBinIdentificationStart==== \n ${JSON.stringify(
+                  binIdentification,
+                  null,
+                  2
+                )} \n =====onBinIdentificationEnd===== \n`
             );
           }}
           onInvalidInput={(invalidInput: boolean) => {
@@ -176,16 +180,32 @@ function HomeScreen({ navigation }: Props) {
             );
             setInvalid(invalidInput);
             setResponse(
-              `${response} \n =====onInvalidInputStart==== \n ${invalid} \n =====onInvalidInputEnd===== \n`
+              (current) =>
+                `${current} \n =====onInvalidInputStart==== \n ${invalid} \n =====onInvalidInputEnd===== \n`
             );
           }}
           onError={(error: object) => {
             setResponse(
-              `${response} \n =====onErrorStart==== \n ${JSON.stringify(
-                error,
-                null,
-                2
-              )} \n =====onErrorEnd===== \n`
+              (current) =>
+                `${current} \n =====onErrorStart==== \n ${JSON.stringify(
+                  error,
+                  null,
+                  2
+                )} \n =====onErrorEnd===== \n`
+            );
+          }}
+          onCanceled={() => {
+            setResponse((current) => `${current} \n =====onCanceled===== \n`);
+          }}
+          onScannerClick={() => {
+            setResponse(
+              (current) => `${current} \n =====onScannerClick===== \n`
+            );
+          }}
+          onThreeDSRedirect={(data: string) => {
+            setResponse(
+              (current) =>
+                `${current} \n =====onThreeDSRedirectStart==== \n ${data} \n =====onThreeDSRedirectEnd===== \n`
             );
           }}
         />
