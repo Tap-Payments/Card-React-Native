@@ -19,6 +19,7 @@
     "ios",
     "cpp",
     "*.podspec",
+    "app.plugin.js",
     "react-native.config.js",
     "THIRD_PARTY_NOTICES.md",
     "!ios/build",
