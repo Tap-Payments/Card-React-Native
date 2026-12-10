@@ -17,7 +17,14 @@ https://github.com/Tap-Payments/Card-React-Native/assets/121755223/5a926c3b-45f3
 
 # Step 1: Requirements[]()
 
--  React native 0.64
+| | Version |
+|---|---|
+| Native iOS SDK | Card-iOS **1.0.10** through CocoaPods (default), or **1.0.11** through Swift Package Manager with `CARD_IOS_SPM=1` |
+| Minimum iOS | 15.0 |
+| React Native | CocoaPods: any version that supports iOS 15. `CARD_IOS_SPM`: 0.75 to 0.86, or 0.89 and later. |
+| Xcode | 15 or later |
+| Tested with | React Native 0.77.3 (example app) with CocoaPods and with `CARD_IOS_SPM=1`, Xcode 27.1, iOS 26.5 simulator |
+
 - -   A minimum  [Android SDK/API level](https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels)  of 24+
 -  In order to be able to use card scanner functionality, please make sure you added the correct permission key-value in the iOS project info.plist.
     
@@ -63,6 +70,23 @@ cd ios
 pod install
 pod update
 ```
+
+Your app's `ios/Podfile` needs `platform :ios, '15.0'` or higher.
+
+### iOS: CocoaPods or Swift Package Manager
+
+By default `pod install` takes the Card-iOS pod, version 1.0.10: CocoaPods trunk became read-only in December 2026 and accepts no newer versions.
+
+To take Card-iOS 1.0.11 from its Swift package instead, set `CARD_IOS_SPM` (React Native 0.75 to 0.86, or 0.89 and later; React Native 0.87 and 0.88 point the app at a module map that does not exist for pods with dashes in their name, fixed in 0.89 by [facebook/react-native#59182](https://github.com/facebook/react-native/pull/59182)):
+
+```sh
+cd ios && CARD_IOS_SPM=1 pod install
+```
+
+The podspec then uses React Native's `spm_dependency` to add the `Card-iOS` product of `https://github.com/Tap-Payments/Card-iOS.git` (exact version 1.0.11) to the Pods project. React Native itself still comes from CocoaPods. Card-iOS 1.0.11 ships the font licences described below.
+
+- The variable is read on every `pod install`. To avoid forgetting it, set it at the top of your Podfile: `ENV['CARD_IOS_SPM'] = '1'`.
+- Switching between CocoaPods and SPM needs a fresh `pod install`.
 
 ## Bundled fonts and licences
 
