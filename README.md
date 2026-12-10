@@ -64,7 +64,24 @@ pod install
 pod update
 ```
 
-## Android: JitPack for Tap's libraries only
+Your app's `ios/Podfile` needs `platform :ios, '15.0'` or higher.
+
+### iOS: CocoaPods or Swift Package Manager
+
+By default `pod install` takes the Card-iOS pod, version 1.0.10: CocoaPods trunk became read-only in December 2026 and accepts no newer versions.
+
+To take Card-iOS 1.0.11 from its Swift package instead, set `CARD_IOS_SPM` (React Native 0.75 or later):
+
+```sh
+cd ios && CARD_IOS_SPM=1 pod install
+```
+
+The podspec then uses React Native's `spm_dependency` to add the `Card-iOS` product of `https://github.com/Tap-Payments/Card-iOS.git` (exact version 1.0.11) to the Pods project. React Native itself still comes from CocoaPods. Card-iOS 1.0.11 ships the font licences described below.
+
+- The variable is read on every `pod install`. To avoid forgetting it, set it at the top of your Podfile: `ENV['CARD_IOS_SPM'] = '1'`.
+- Switching between CocoaPods and SPM needs a fresh `pod install`.
+
+### Android: JitPack for Tap's libraries only
 
 Card-Android and the Tap libraries it uses are published on [JitPack](https://jitpack.io), under
 the group `com.github.Tap-Payments`. React Native adds JitPack to every Android app by default and
