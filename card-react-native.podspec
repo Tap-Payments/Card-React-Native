@@ -11,20 +11,40 @@ Pod::Spec.new do |s|
   s.license      = package["license"]
   s.authors      = package["author"]
 
-  s.platforms    = { :ios => "13.0" }
+  s.platforms    = { :ios => "15.0" }
   s.source       = { :git => "https://github.com/Tap-Payments/Card-React-Native.git", :tag => "#{s.version}" }
 
   s.source_files = "ios/**/*.{h,m,mm,swift}"
 
   
+  # Card-iOS comes from CocoaPods by default. CocoaPods trunk became read-only in December 2026, so
+  # 1.0.10 is the last Card-iOS pod. Run `CARD_IOS_SPM=1 pod install` to take Card-iOS 1.0.11 from
+  # its Swift package instead (React Native's spm_dependency adds it to the Pods project).
+  card_ios_pod_version = '1.0.10'
+  card_ios_spm_version = '1.0.11'
+  add_card_ios = lambda do
+    if ENV['CARD_IOS_SPM'] == '1'
+      unless respond_to?(:spm_dependency, true)
+        raise "CARD_IOS_SPM=1 needs React Native 0.75 or later, which provides spm_dependency."
+      end
+      spm_dependency(s,
+        url: 'https://github.com/Tap-Payments/Card-iOS.git',
+        requirement: { kind: 'exactVersion', version: card_ios_spm_version },
+        products: ['Card-iOS']
+      )
+    else
+      s.dependency 'Card-iOS', card_ios_pod_version
+    end
+  end
+
   # Use install_modules_dependencies helper to install the dependencies if React Native version >=0.71.0.
   # See https://github.com/facebook/react-native/blob/febf6b7f33fdb4904669f99d795eba4c0f95d7bf/scripts/cocoapods/new_architecture.rb#L79.
   if respond_to?(:install_modules_dependencies, true)
     install_modules_dependencies(s)
-    s.dependency 'Card-iOS', '1.0.11'
+    add_card_ios.call
   else
   s.dependency "React-Core"
-  s.dependency 'Card-iOS', '1.0.11'
+  add_card_ios.call
   # Don't install the dependencies when we run `pod install` in the old architecture.
   if ENV['RCT_NEW_ARCH_ENABLED'] == '1' then
     s.compiler_flags = folly_compiler_flags + " -DRCT_NEW_ARCH_ENABLED=1"
