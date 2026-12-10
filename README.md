@@ -117,7 +117,12 @@ The podspec then uses React Native's `spm_dependency` to add the `Card-iOS` prod
 - Switching between CocoaPods and SPM needs a fresh `pod install`.
 
 > [!IMPORTANT]
-> If the app also uses `checkout-react-native`, take both native SDKs the same way. Card-iOS and Checkout-IOS share four libraries (`TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`). With one SDK from CocoaPods and the other from SPM, the app gets each of those libraries twice. Set both `CARD_IOS_SPM` and `CHECKOUT_IOS_SPM`, or neither. With Expo, give both plugins `"ios": { "spm": true }`, or neither. On React Native 0.87 and 0.88, where `CARD_IOS_SPM` doesn't work, keep both on CocoaPods.
+> If the app also uses `checkout-react-native`, keep both on CocoaPods (the default, with Tap's spec repo). Card-iOS and Checkout-IOS share four libraries (`TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`):
+>
+> - With both SDKs from SPM (`CARD_IOS_SPM=1 CHECKOUT_IOS_SPM=1`), the build fails on React Native 0.89: React Native 0.87 and later build every pod that uses `spm_dependency` into one folder, where the two pods' module maps clash ("Umbrella for module … already covers this directory"). React Native 0.75 to 0.86 are untested.
+> - With one SDK from CocoaPods and the other from SPM, the app gets each shared library twice.
+>
+> Use `CARD_IOS_SPM` (or `"ios": { "spm": true }` with Expo) only in apps without `checkout-react-native`.
 
 ## Bundled fonts and licences
 
