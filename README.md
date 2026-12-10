@@ -19,7 +19,7 @@ https://github.com/Tap-Payments/Card-React-Native/assets/121755223/5a926c3b-45f3
 
 | | Version |
 |---|---|
-| Native iOS SDK | Card-iOS **1.0.10** through CocoaPods (default), or **1.0.11** through Swift Package Manager with `CARD_IOS_SPM=1` |
+| Native iOS SDK | Card-iOS **1.0.11** through CocoaPods with [Tap's spec repo](#ios-cocoapods-or-swift-package-manager), or through Swift Package Manager with `CARD_IOS_SPM=1`. **1.0.10** through CocoaPods trunk only. |
 | Minimum iOS | 15.0 |
 | React Native | CocoaPods: any version that supports iOS 15. `CARD_IOS_SPM`: 0.75 to 0.86, or 0.89 and later. |
 | Xcode | 15 or later |
@@ -75,7 +75,35 @@ Your app's `ios/Podfile` needs `platform :ios, '15.0'` or higher.
 
 ### iOS: CocoaPods or Swift Package Manager
 
-By default `pod install` takes the Card-iOS pod, version 1.0.10: CocoaPods trunk became read-only in December 2026 and accepts no newer versions.
+CocoaPods trunk became read-only in December 2026, so new Card-iOS versions are published to Tap's own spec repo, [Tap-Payments/PodSpecs](https://github.com/Tap-Payments/PodSpecs). Add it at the top of `ios/Podfile` together with trunk (naming any source turns off the default one):
+
+```ruby
+source 'https://github.com/Tap-Payments/PodSpecs.git'
+source 'https://cdn.cocoapods.org/'
+```
+
+Then run `cd ios && pod install --repo-update`. With these lines `pod install` takes Card-iOS 1.0.11, which uses the same SwiftEntryKit as Checkout-IOS, so `card-react-native` and `checkout-react-native` can be installed in the same app. Without them it takes 1.0.10, the last version on trunk.
+
+#### Expo
+
+Expo regenerates `ios/Podfile` on every prebuild, so add the package's config plugin to `app.json` instead. It adds the two lines for you:
+
+```json
+{
+  "expo": {
+    "plugins": ["card-react-native"]
+  }
+}
+```
+
+Then run `npx expo prebuild --clean`, or build with EAS. The package has native code, so it needs a [development build](https://docs.expo.dev/develop/development-builds/introduction/), not Expo Go.
+
+| Plugin option | Effect |
+|---|---|
+| `ios.tapSpecsRepo` | `false` leaves the Podfile's sources alone. |
+| `ios.spm` | `true` takes Card-iOS from its Swift package (sets `CARD_IOS_SPM`, see below). |
+
+#### Swift Package Manager
 
 To take Card-iOS 1.0.11 from its Swift package instead, set `CARD_IOS_SPM` (React Native 0.75 to 0.86, or 0.89 and later; React Native 0.87 and 0.88 point the app at a module map that does not exist for pods with dashes in their name, fixed in 0.89 by [facebook/react-native#59182](https://github.com/facebook/react-native/pull/59182)):
 
@@ -87,6 +115,14 @@ The podspec then uses React Native's `spm_dependency` to add the `Card-iOS` prod
 
 - The variable is read on every `pod install`. To avoid forgetting it, set it at the top of your Podfile: `ENV['CARD_IOS_SPM'] = '1'`.
 - Switching between CocoaPods and SPM needs a fresh `pod install`.
+
+> [!IMPORTANT]
+> If the app also uses `checkout-react-native`, keep both on CocoaPods (the default, with Tap's spec repo). Card-iOS and Checkout-IOS share four libraries (`TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`):
+>
+> - With both SDKs from SPM (`CARD_IOS_SPM=1 CHECKOUT_IOS_SPM=1`), the build fails on React Native 0.89: React Native 0.87 and later build every pod that uses `spm_dependency` into one folder, where the two pods' module maps clash ("Umbrella for module … already covers this directory"). React Native 0.75 to 0.86 are untested.
+> - With one SDK from CocoaPods and the other from SPM, the app gets each shared library twice.
+>
+> Use `CARD_IOS_SPM` (or `"ios": { "spm": true }` with Expo) only in apps without `checkout-react-native`.
 
 ## Bundled fonts and licences
 
