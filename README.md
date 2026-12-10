@@ -17,7 +17,14 @@ https://github.com/Tap-Payments/Card-React-Native/assets/121755223/5a926c3b-45f3
 
 # Step 1: Requirements[]()
 
--  React native 0.64
+| | Version |
+|---|---|
+| Native iOS SDK | Card-iOS **1.0.10** through CocoaPods (default), or **1.0.11** through Swift Package Manager with `CARD_IOS_SPM=1` |
+| Minimum iOS | 15.0 |
+| React Native | CocoaPods: any version that supports iOS 15. `CARD_IOS_SPM`: 0.75 to 0.86, or 0.89 and later. |
+| Xcode | 15 or later |
+| Tested with | React Native 0.77.3 (example app) with CocoaPods and with `CARD_IOS_SPM=1`, Xcode 27.1, iOS 26.5 simulator |
+
 - -   A minimum  [Android SDK/API level](https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels)  of 24+
 -  In order to be able to use card scanner functionality, please make sure you added the correct permission key-value in the iOS project info.plist.
     
