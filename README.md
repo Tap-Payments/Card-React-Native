@@ -70,7 +70,7 @@ Your app's `ios/Podfile` needs `platform :ios, '15.0'` or higher.
 
 By default `pod install` takes the Card-iOS pod, version 1.0.10: CocoaPods trunk became read-only in December 2026 and accepts no newer versions.
 
-To take Card-iOS 1.0.11 from its Swift package instead, set `CARD_IOS_SPM` (React Native 0.75 or later):
+To take Card-iOS 1.0.11 from its Swift package instead, set `CARD_IOS_SPM` (React Native 0.75 to 0.86, or 0.89 and later; React Native 0.87 and 0.88 point the app at a module map that does not exist for pods with dashes in their name, fixed in 0.89 by [facebook/react-native#59182](https://github.com/facebook/react-native/pull/59182)):
 
 ```sh
 cd ios && CARD_IOS_SPM=1 pod install
