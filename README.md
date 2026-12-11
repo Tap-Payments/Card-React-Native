@@ -21,9 +21,9 @@ https://github.com/Tap-Payments/Card-React-Native/assets/121755223/5a926c3b-45f3
 |---|---|
 | Native iOS SDK | Card-iOS **1.0.11** through CocoaPods with [Tap's spec repo](#ios-cocoapods-or-swift-package-manager), or through Swift Package Manager with `CARD_IOS_SPM=1`. **1.0.10** through CocoaPods trunk only. |
 | Minimum iOS | 15.0 |
-| React Native | CocoaPods: any version that supports iOS 15. `CARD_IOS_SPM`: 0.75 and later. |
+| React Native | 0.80 or later, with CocoaPods or `CARD_IOS_SPM`. |
 | Xcode | 15 or later |
-| Tested with | React Native 0.77.3 (example app) with CocoaPods and with `CARD_IOS_SPM=1`, Xcode 27.1, iOS 26.5 simulator |
+| Tested with | React Native 0.80.3, 0.82.1, 0.84.1, 0.88.2 and 0.89.0 and Expo SDK 54, 57 and 58, with CocoaPods and with `CARD_IOS_SPM=1`, alone and together with the other Tap packages, on Xcode 27.1; run on the iOS 27.0 and 18.5 simulators. Details: https://claude.ai/artifact/Fr32bT5n1YCAPxnx5rz7sx |
 
 - -   A minimum  [Android SDK/API level](https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels)  of 24+
 -  In order to be able to use card scanner functionality, please make sure you added the correct permission key-value in the iOS project info.plist.
@@ -108,7 +108,7 @@ Then run `npx expo prebuild --clean`, or build with EAS. The package has native 
 
 #### Swift Package Manager
 
-To take Card-iOS 1.0.11 from its Swift package instead, set `CARD_IOS_SPM` (React Native 0.75 and later):
+To take Card-iOS 1.0.11 from its Swift package instead, set `CARD_IOS_SPM`:
 
 ```sh
 cd ios && CARD_IOS_SPM=1 pod install
@@ -120,12 +120,27 @@ The podspec then uses React Native's `spm_dependency` to add the `Card-iOS` prod
 - Switching between CocoaPods and SPM needs a fresh `pod install`.
 
 > [!IMPORTANT]
-> If the app also uses `checkout-react-native`, keep both on CocoaPods (the default, with Tap's spec repo). Card-iOS and Checkout-IOS share four libraries (`TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`):
+> Use one route for all of Tap's React Native packages in the app. `card-react-native`, `checkout-react-native` and `@tap-payments/apple-pay-rn` share iOS libraries: all three use `TapCardVlidatorKit-iOS`, and Card-iOS and Checkout-IOS also share `TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`.
 >
-> - With both SDKs from SPM (`CARD_IOS_SPM=1 CHECKOUT_IOS_SPM=1`), the build fails on React Native 0.89: React Native 0.87 and later build every pod that uses `spm_dependency` into one folder, where the two pods' module maps clash ("Umbrella for module … already covers this directory"). React Native 0.75 to 0.86 are untested.
-> - With one SDK from CocoaPods and the other from SPM, the app gets each shared library twice.
+> - **All on CocoaPods** (the default): nothing to set.
+> - **All on Swift Package Manager:** set `CARD_IOS_SPM`, `CHECKOUT_IOS_SPM` and `APPLE_PAY_IOS_SPM` for the packages the app uses (Expo: `"ios": { "spm": true }` on each plugin). Each package ships `ios/tap_spm.rb`, which then links the shared Swift packages once, from one of the pods, after your Podfile's `post_install`. Works with static libraries (React Native's default), `USE_FRAMEWORKS=static` and `USE_FRAMEWORKS=dynamic`; with dynamic frameworks the other Tap pods link the framework that holds the shared packages.
+> - **A mix** puts the shared libraries in the app twice; `pod install` warns with a `[Tap]` line.
+
+> [!NOTE]
+> **Xcode 27 with React Native before 0.84.** React Native's own `fmt` pod doesn't compile in C++20
+> with Xcode 27 ("call to consteval function fmt::basic_format_string … is not a constant
+> expression"), with or without Tap's packages (seen on 0.80 and 0.82). Build it as C++17 in
+> your Podfile's `post_install`, after `react_native_post_install(...)`:
 >
-> Use `CARD_IOS_SPM` (or `"ios": { "spm": true }` with Expo) only in apps without `checkout-react-native`.
+> ```ruby
+> installer.pods_project.targets.each do |target|
+>   next unless target.name == 'fmt'
+>   target.build_configurations.each { |c| c.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17' }
+> end
+> ```
+>
+> React Native 0.84 and later use prebuilt dependencies by default, so there is no `fmt` pod to fix.
+> The snippet changes nothing where there is none.
 
 ## Bundled fonts and licences
 

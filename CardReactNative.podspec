@@ -1,4 +1,5 @@
 require "json"
+require_relative "ios/tap_spm"
 
 package = JSON.parse(File.read(File.join(__dir__, "package.json")))
 folly_compiler_flags = '-DFOLLY_NO_CONFIG -DFOLLY_MOBILE=1 -DFOLLY_USE_LIBCPP=1 -Wno-comma -Wno-shorten-64-to-32'
@@ -41,6 +42,8 @@ Pod::Spec.new do |s|
     else
       s.dependency 'Card-iOS', *card_ios_pod_versions
     end
+    # With other Tap packages on Swift Package Manager, links the shared Swift packages once (ios/tap_spm.rb).
+    TapSPM.register(s.name, ENV['CARD_IOS_SPM'] == '1')
   end
 
   # Use install_modules_dependencies helper to install the dependencies if React Native version >=0.71.0.
