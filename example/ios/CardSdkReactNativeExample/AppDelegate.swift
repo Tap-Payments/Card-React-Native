@@ -4,22 +4,30 @@ import React_RCTAppDelegate
 import ReactAppDependencyProvider
 
 @main
-class AppDelegate: RCTAppDelegate {
-  override func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
-    self.moduleName = "CardSdkReactNativeExample"
-    self.dependencyProvider = RCTAppDependencyProvider()
+class AppDelegate: UIResponder, UIApplicationDelegate {
+  var window: UIWindow?
 
-    // You can add your custom initial props in the dictionary below.
-    // They will be passed down to the ViewController used by React Native.
-    self.initialProps = [:]
+  var reactNativeDelegate: ReactNativeDelegate?
+  var reactNativeFactory: RCTReactNativeFactory?
 
-    // iOS 27 requires the UIScene lifecycle, so SceneDelegate creates the window
-    // instead of RCTAppDelegate.
-    self.automaticallyLoadReactNativeWindow = false
+  func application(
+    _ application: UIApplication,
+    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+  ) -> Bool {
+    let delegate = ReactNativeDelegate()
+    let factory = RCTReactNativeFactory(delegate: delegate)
+    delegate.dependencyProvider = RCTAppDependencyProvider()
 
-    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+    reactNativeDelegate = delegate
+    reactNativeFactory = factory
+
+    // iOS 27 requires the UIScene lifecycle, so SceneDelegate creates the window and starts
+    // React Native in it.
+    return true
   }
+}
 
+class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
   override func sourceURL(for bridge: RCTBridge) -> URL? {
     self.bundleURL()
   }
@@ -43,21 +51,18 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   ) {
     guard
       let windowScene = scene as? UIWindowScene,
-      let appDelegate = UIApplication.shared.delegate as? AppDelegate
+      let appDelegate = UIApplication.shared.delegate as? AppDelegate,
+      let factory = appDelegate.reactNativeFactory
     else { return }
 
-    let rootView = appDelegate.rootViewFactory.view(
-      withModuleName: appDelegate.moduleName ?? "CardSdkReactNativeExample",
-      initialProperties: appDelegate.initialProps,
-      launchOptions: nil
-    )
-    let rootViewController = UIViewController()
-    rootViewController.view = rootView
-
     let window = UIWindow(windowScene: windowScene)
-    window.rootViewController = rootViewController
     self.window = window
     appDelegate.window = window
-    window.makeKeyAndVisible()
+
+    factory.startReactNative(
+      withModuleName: "CardSdkReactNativeExample",
+      in: window,
+      launchOptions: nil
+    )
   }
 }

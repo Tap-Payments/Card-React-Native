@@ -113,8 +113,9 @@ function HomeScreen({ navigation }: Props) {
   const [response, setResponse] = useState<String>('');
   const [invalid, setInvalid] = useState<boolean>(true);
 
-  const testRef =
-    React.useRef<ITapCardViewInputRef>() as MutableRefObject<ITapCardViewInputRef>;
+  const testRef = React.useRef<ITapCardViewInputRef | undefined>(
+    undefined
+  ) as MutableRefObject<ITapCardViewInputRef>;
 
   React.useEffect(() => {
     setResponse('');

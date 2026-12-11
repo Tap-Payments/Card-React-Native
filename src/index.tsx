@@ -100,8 +100,9 @@ function TapCardView(
   }: ITapCardViewProps,
   ref: TapCardViewInputRef
 ) {
-  const viewRef =
-    useRef<ITapCardViewInputRef>() as MutableRefObject<ITapCardViewInputRef>;
+  const viewRef = useRef<ITapCardViewInputRef | undefined>(
+    undefined
+  ) as MutableRefObject<ITapCardViewInputRef>;
   const [height, setHeight] = useState(style.height ?? 90.5);
   const [addFlex, setAddFlex] = useState(false);
 
