@@ -21,7 +21,7 @@ https://github.com/Tap-Payments/Card-React-Native/assets/121755223/5a926c3b-45f3
 |---|---|
 | Native iOS SDK | Card-iOS **1.0.11** through CocoaPods with [Tap's spec repo](#ios-cocoapods-or-swift-package-manager), or through Swift Package Manager with `CARD_IOS_SPM=1`. **1.0.10** through CocoaPods trunk only. |
 | Minimum iOS | 15.0 |
-| React Native | CocoaPods: any version that supports iOS 15. `CARD_IOS_SPM`: 0.75 to 0.86, or 0.89 and later. |
+| React Native | CocoaPods: any version that supports iOS 15. `CARD_IOS_SPM`: 0.75 and later. |
 | Xcode | 15 or later |
 | Tested with | React Native 0.77.3 (example app) with CocoaPods and with `CARD_IOS_SPM=1`, Xcode 27.1, iOS 26.5 simulator |
 
@@ -75,6 +75,9 @@ Your app's `ios/Podfile` needs `platform :ios, '15.0'` or higher.
 
 ### iOS: CocoaPods or Swift Package Manager
 
+> [!NOTE]
+> The pod is named `CardReactNative`; versions up to 1.0.9 called it `card-react-native`. Autolinking picks up the new name. Update your Podfile only if it names the pod or its target, for example in a `post_install` hook.
+
 CocoaPods trunk became read-only in December 2026, so new Card-iOS versions are published to Tap's own spec repo, [Tap-Payments/PodSpecs](https://github.com/Tap-Payments/PodSpecs). Add it at the top of `ios/Podfile` together with trunk (naming any source turns off the default one):
 
 ```ruby
@@ -105,7 +108,7 @@ Then run `npx expo prebuild --clean`, or build with EAS. The package has native 
 
 #### Swift Package Manager
 
-To take Card-iOS 1.0.11 from its Swift package instead, set `CARD_IOS_SPM` (React Native 0.75 to 0.86, or 0.89 and later; React Native 0.87 and 0.88 point the app at a module map that does not exist for pods with dashes in their name, fixed in 0.89 by [facebook/react-native#59182](https://github.com/facebook/react-native/pull/59182)):
+To take Card-iOS 1.0.11 from its Swift package instead, set `CARD_IOS_SPM` (React Native 0.75 and later):
 
 ```sh
 cd ios && CARD_IOS_SPM=1 pod install
