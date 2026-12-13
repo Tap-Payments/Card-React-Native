@@ -54,6 +54,9 @@ class CardSdkReactNativeViewManager : SimpleViewManager<View>() {
   @ReactProp(name = "disableCopyAndCut", defaultBoolean = true)
   fun setDisableCopyAndCut(view: View, disable: Boolean) {
     copyAndCutDisabled[view] = disable
+    // Card-Android 1.0.20 blocks copy and cut itself, on by default, from the next page it loads.
+    // React sets this prop before the card page loads, so the first page already follows it.
+    cardForm(view)?.disableCopyAndCut = disable
     view.post {
       if (disable) CopyCutGuard.apply(webViewOf(view)) else CopyCutGuard.allow(webViewOf(view))
     }
