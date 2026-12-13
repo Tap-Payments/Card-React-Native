@@ -1,12 +1,12 @@
 PODS:
   - boost (1.84.0)
-  - Card-iOS (1.0.8):
+  - Card-iOS (1.0.10):
     - SharedDataModels-iOS
     - SwiftEntryKit
     - TapCardScannerWebWrapper-iOS
     - TapFontKit-iOS
-  - card-react-native (1.0.8):
-    - Card-iOS (= 1.0.8)
+  - card-react-native (1.0.9):
+    - Card-iOS (= 1.0.10)
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1637,22 +1637,14 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - SharedDataModels-iOS (0.0.12)
+  - SharedDataModels-iOS (0.0.14)
   - SocketRocket (0.7.1)
   - SwiftEntryKit (2.0.0)
-  - TapCardScannerWebWrapper-iOS (0.0.9):
-    - SharedDataModels-iOS
-    - TapCardVlidatorKit-iOS
-  - TapCardVlidatorKit-iOS (1.0.24)
-  - TapFontKit-iOS (0.0.11):
-    - TapSwiftFixesV2
-  - TapSwiftFixesV2 (1.0.3):
-    - TapSwiftFixesV2/CoreGraphics (= 1.0.3)
-    - TapSwiftFixesV2/Exceptions (= 1.0.3)
-    - TapSwiftFixesV2/Threading (= 1.0.3)
-  - TapSwiftFixesV2/CoreGraphics (1.0.3)
-  - TapSwiftFixesV2/Exceptions (1.0.3)
-  - TapSwiftFixesV2/Threading (1.0.3)
+  - TapCardScannerWebWrapper-iOS (0.0.10):
+    - SharedDataModels-iOS (>= 0.0.14)
+    - TapCardVlidatorKit-iOS (>= 1.0.26)
+  - TapCardVlidatorKit-iOS (1.0.27)
+  - TapFontKit-iOS (0.0.12)
   - Yoga (0.0.0)
 
 DEPENDENCIES:
@@ -1737,7 +1729,6 @@ SPEC REPOS:
     - TapCardScannerWebWrapper-iOS
     - TapCardVlidatorKit-iOS
     - TapFontKit-iOS
-    - TapSwiftFixesV2
 
 EXTERNAL SOURCES:
   boost:
@@ -1882,8 +1873,8 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
-  Card-iOS: edf012f329c1f8f0b4f3fab6683db4ad4071fe42
-  card-react-native: 6558c7564252d25abcf17ab97ad65f6a8a2c16c4
+  Card-iOS: 02be6b9f0b9ea52a097b72badbd21875569466f3
+  card-react-native: a17c4a591620b17e01210ffdc2a9fdae91c6e331
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
   fast_float: 06eeec4fe712a76acc9376682e4808b05ce978b6
   FBLazyVector: 23d8c5470c648a635893dc0956c6dbaead54b656
@@ -1950,13 +1941,12 @@ SPEC CHECKSUMS:
   ReactCodegen: eac5d74d85dff515b48a5c36f154bc4128f217e6
   ReactCommon: bf4612cba0fa356b529385029f470d5529dddde4
   RNScreens: 21653ad95ea24514c81076a7af524705cd0edc21
-  SharedDataModels-iOS: 03d22b8a256a6ce698180b24d3ff8fefe42707b1
+  SharedDataModels-iOS: c01a406594091c60e59e2d6bbe9fd810ab9ec5e9
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   SwiftEntryKit: 61b5fa36f34a97dd8013e48a7345bc4c4720be9a
-  TapCardScannerWebWrapper-iOS: 34ebb3f7118fdc156a51d3e4b79aef4497e0f934
-  TapCardVlidatorKit-iOS: 05d3e644dddd6aa52dd95cc85a2c41f7ce0ba2f9
-  TapFontKit-iOS: c17f595e4d94b5c5c49fda159596a7f23bdffb94
-  TapSwiftFixesV2: ea726f752b6259d9e44624039fd6bad94b2a8633
+  TapCardScannerWebWrapper-iOS: 0c41ce74e5b1889056a863b0aa81147abf4abd11
+  TapCardVlidatorKit-iOS: 9058b46a7e1a8449178e1d0552b2cd51f199874a
+  TapFontKit-iOS: c020790e9d7ef7b99fd9c1bd33f8c6fdc75b30c9
   Yoga: 92f3bb322c40a86b7233b815854730442e01b8c4
 
 PODFILE CHECKSUM: d06ad47a282ba7d415f0b2253b6ba4eb85766fc5
