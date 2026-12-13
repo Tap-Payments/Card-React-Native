@@ -54,11 +54,18 @@ export interface ITapCardViewProps {
   onInvalidInput: (invalid: boolean) => void;
   onError: (error: object) => void;
   onChangeSaveCard: (saveCard: boolean) => void;
+  /**
+   * Stops the payer from copying or cutting text out of the card fields (card number, expiry,
+   * CVV, card holder name). Pasting still works. On by default. On iOS it needs Card-iOS 1.0.11;
+   * with Card-iOS 1.0.10 (CocoaPods trunk) iOS ignores it.
+   */
+  disableCopyAndCut?: boolean;
 }
 
 export interface ITapCardViewNativeProps {
   style: ViewStyle;
   config: Config;
+  disableCopyAndCut: boolean;
   ref: TapCardViewInputRef;
   onSuccess: ({
     nativeEvent: { data },
@@ -97,6 +104,7 @@ function TapCardView(
     onInvalidInput,
     onError,
     onChangeSaveCard,
+    disableCopyAndCut = true,
   }: ITapCardViewProps,
   ref: TapCardViewInputRef
 ) {
@@ -205,6 +213,7 @@ function TapCardView(
       <CardSdkReactNativeView
         style={{ ...style, flex: 1, height: height }}
         config={iosConfig}
+        disableCopyAndCut={disableCopyAndCut}
         ref={viewRef}
         onSuccess={handleOnSuccess}
         onReadyCallback={handleOnReady}

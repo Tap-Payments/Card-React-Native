@@ -20,6 +20,7 @@ https://github.com/Tap-Payments/Card-React-Native/assets/121755223/5a926c3b-45f3
 | | Version |
 |---|---|
 | Native iOS SDK | Card-iOS **1.0.11** through CocoaPods with [Tap's spec repo](#ios-cocoapods-or-swift-package-manager), or through Swift Package Manager with `CARD_IOS_SPM=1`. **1.0.10** through CocoaPods trunk only. |
+| Native Android SDK | Card-Android **1.0.20**, from [JitPack](#android-jitpack-for-taps-libraries-only). |
 | Minimum iOS | 15.0 |
 | React Native | 0.80 or later, with CocoaPods or `CARD_IOS_SPM`. |
 | Xcode | 15 or later |
@@ -293,6 +294,30 @@ const cardSdkRef =
     React.useRef<ITapCardViewInputRef>() as MutableRefObject<ITapCardViewInputRef>;
 cardSdkRef.current.generateToken();
 ```
+
+### Copy and cut in the card fields
+
+From card-react-native 1.0.11, the payer can't copy or cut text out of the card fields (card number, expiry, CVV, card
+holder name), on Android and iOS. Pasting still works. This is on by default. To allow copying:
+
+```Ts
+<TapCardView
+  style={{ width: '100%' }}
+  config={config}
+  disableCopyAndCut={false}
+  onSuccess={onSuccess}
+/>
+```
+
+On iOS the setting needs Card-iOS 1.0.11, which Swift Package Manager (`CARD_IOS_SPM=1`) always
+uses. With CocoaPods, list Tap's spec repo in your `ios/Podfile` (see [iOS: CocoaPods or Swift
+Package Manager](#ios-cocoapods-or-swift-package-manager)). With Card-iOS 1.0.10 from CocoaPods
+trunk, iOS ignores the setting and the payer can copy and cut. Changing the setting while the card
+form is shown reloads the form on iOS.
+
+On Android the setting is passed to Card-Android 1.0.20, which blocks copy and cut from the start of
+every page of the card form. Turning it off while the form is shown applies from the next time the
+form loads.
 
 # Advanced Integration
 ## Advanced Integration

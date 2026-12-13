@@ -85,8 +85,42 @@ class CardSdkReactNativeView : UIView {
     
     @objc var config: [String:Any] = [:] {
         didSet {
-            tapCardView.initTapCardSDK(configDict: config, delegate: self, presentScannerIn: controller)
+            startCardSDK()
         }
+    }
+    
+    /// Stops the payer from copying or cutting text out of the card fields. On by default.
+    @objc var disableCopyAndCut: Bool = true {
+        didSet {
+            // Card-iOS applies it from the next load of the card form, so a started form loads again.
+            if disableCopyAndCut != oldValue && !config.isEmpty {
+                startCardSDK()
+            }
+        }
+    }
+    
+    private var startScheduled = false
+    
+    /// Starts (or restarts) the card form once React has set all the props of this update, so
+    /// config and disableCopyAndCut can come in any order and still lead to one load.
+    private func startCardSDK() {
+        guard !startScheduled else { return }
+        startScheduled = true
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            self.startScheduled = false
+            self.tapCardView.applyCopyAndCutSetting(self.disableCopyAndCut)
+            self.tapCardView.initTapCardSDK(configDict: self.config, delegate: self, presentScannerIn: self.controller)
+        }
+    }
+}
+
+extension TapCardView {
+    /// Sets Card-iOS's disableCopyAndCut. Card-iOS has it from 1.0.11; CocoaPods installs 1.0.10 when
+    /// the app's Podfile doesn't list Tap's spec repo, so it is set by name and left out there.
+    func applyCopyAndCutSetting(_ disableCopyAndCut: Bool) {
+        guard responds(to: NSSelectorFromString("setDisableCopyAndCut:")) else { return }
+        setValue(disableCopyAndCut, forKey: "disableCopyAndCut")
     }
 }
 
