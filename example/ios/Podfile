@@ -1,3 +1,8 @@
+# Card-iOS 1.0.11 and later are published to Tap's spec repo (CocoaPods trunk is read-only).
+# Naming any source turns off the default one, so trunk is listed too.
+source 'https://github.com/Tap-Payments/PodSpecs.git'
+source 'https://cdn.cocoapods.org/'
+
 # Resolve react_native_pods.rb with node to allow for hoisting
 require Pod::Executable.execute_command('node', ['-p',
   'require.resolve(
@@ -24,7 +29,6 @@ target 'CardSdkReactNativeExample' do
   )
 
   post_install do |installer|
-    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     react_native_post_install(
       installer,
       config[:reactNativePath],
