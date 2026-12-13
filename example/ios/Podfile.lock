@@ -5,8 +5,8 @@ PODS:
     - SwiftEntryKit
     - TapCardScannerWebWrapper-iOS
     - TapFontKit-iOS
-  - card-react-native (1.0.9):
-    - Card-iOS (= 1.0.10)
+  - CardReactNative (1.0.9):
+    - Card-iOS (<= 1.0.11, >= 1.0.10)
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1649,7 +1649,7 @@ PODS:
 
 DEPENDENCIES:
   - boost (from `../node_modules/react-native/third-party-podspecs/boost.podspec`)
-  - card-react-native (from `../..`)
+  - CardReactNative (from `../..`)
   - DoubleConversion (from `../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec`)
   - fast_float (from `../node_modules/react-native/third-party-podspecs/fast_float.podspec`)
   - FBLazyVector (from `../node_modules/react-native/Libraries/FBLazyVector`)
@@ -1733,7 +1733,7 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   boost:
     :podspec: "../node_modules/react-native/third-party-podspecs/boost.podspec"
-  card-react-native:
+  CardReactNative:
     :path: "../.."
   DoubleConversion:
     :podspec: "../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec"
@@ -1874,7 +1874,7 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
   Card-iOS: 02be6b9f0b9ea52a097b72badbd21875569466f3
-  card-react-native: a17c4a591620b17e01210ffdc2a9fdae91c6e331
+  CardReactNative: d8f8421298afc62bac7aadc072c21f9f022f4ae7
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
   fast_float: 06eeec4fe712a76acc9376682e4808b05ce978b6
   FBLazyVector: 23d8c5470c648a635893dc0956c6dbaead54b656
