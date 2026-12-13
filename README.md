@@ -8,11 +8,11 @@ Tap Card React-Native Wrapper
 - [Step 1: Requirements](#step-1-requirements)
 - [Step 2: Get Your Public Keys](#step-2-get-your-public-keys)
 - [Step 3: Installation](#step-3-installation)
-  - [The pod is named CardReactNative](#the-pod-is-named-cardreactnative)
+  - [The pod is named CardReactNative](POD_NAME.md)
   - [Using more than one Tap package](MULTIPLE_TAP_SDKS.md)
-  - [Xcode 27 with React Native before 0.84](#xcode-27-with-react-native-before-084)
-  - [Android: JitPack for Tap's libraries only](#android-jitpack-for-taps-libraries-only)
-  - [Bundled fonts and licences](#bundled-fonts-and-licences)
+  - [Xcode 27 with React Native before 0.84](XCODE_27.md)
+  - [Android: JitPack for Tap's libraries only](JITPACK.md)
+  - [Bundled fonts and licences](BUNDLED_FONTS.md)
 - [Import the dependency](#import-the-dependency)
 - [Step 4: Integrating Card-React-Native](#step-4-integrating-card-react-native)
   - [Copy and cut in the card fields](#copy-and-cut-in-the-card-fields)
@@ -38,7 +38,7 @@ https://github.com/Tap-Payments/Card-React-Native/assets/121755223/5a926c3b-45f3
 | | Version |
 |---|---|
 | Native iOS SDK | Card-iOS **1.0.11** through CocoaPods with [Tap's spec repo](#ios-cocoapods-or-swift-package-manager), or through Swift Package Manager with `CARD_IOS_SPM=1`. **1.0.10** through CocoaPods trunk only. |
-| Native Android SDK | Card-Android **1.0.20**, from [JitPack](#android-jitpack-for-taps-libraries-only). |
+| Native Android SDK | Card-Android **1.0.20**, from [JitPack](JITPACK.md). |
 | Minimum iOS | 15.0 |
 | React Native | 0.80 or later, with CocoaPods or `CARD_IOS_SPM`. |
 | Xcode | 15 or later |
@@ -93,10 +93,8 @@ Your app's `ios/Podfile` needs `platform :ios, '15.0'` or higher.
 
 ### iOS: CocoaPods or Swift Package Manager
 
-#### The pod is named CardReactNative
-
 > [!NOTE]
-> The pod is named `CardReactNative`; versions up to 1.0.9 called it `card-react-native`. Autolinking picks up the new name. Update your Podfile only if it names the pod or its target, for example in a `post_install` hook.
+> The pod is named `CardReactNative`; versions up to 1.0.9 called it `card-react-native`. See [The pod is named CardReactNative](POD_NAME.md) for when your Podfile needs a change.
 
 CocoaPods trunk became read-only in December 2026, so new Card-iOS versions are published to Tap's own spec repo, [Tap-Payments/PodSpecs](https://github.com/Tap-Payments/PodSpecs). Add it at the top of `ios/Podfile` together with trunk (naming any source turns off the default one):
 
@@ -142,73 +140,18 @@ The podspec then uses React Native's `spm_dependency` to add the `Card-iOS` prod
 > [!IMPORTANT]
 > Use one route, CocoaPods or Swift Package Manager, for all of Tap's React Native packages in the app. See [Using more than one Tap package](MULTIPLE_TAP_SDKS.md).
 
-#### Xcode 27 with React Native before 0.84
+> [!NOTE]
+> With Xcode 27, React Native before 0.84 needs one Podfile setting: see [Xcode 27 with React Native before 0.84](XCODE_27.md).
+
+### Android
 
 > [!NOTE]
-> React Native's own `fmt` pod doesn't compile in C++20
-> with Xcode 27 ("call to consteval function fmt::basic_format_string … is not a constant
-> expression"), with or without Tap's packages (seen on 0.80 and 0.82). Build it as C++17 in
-> your Podfile's `post_install`, after `react_native_post_install(...)`:
->
-> ```ruby
-> installer.pods_project.targets.each do |target|
->   next unless target.name == 'fmt'
->   target.build_configurations.each { |c| c.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17' }
-> end
-> ```
->
-> React Native 0.84 and later use prebuilt dependencies by default, so there is no `fmt` pod to fix.
-> The snippet changes nothing where there is none.
+> Card-Android comes from JitPack. To let JitPack serve Tap's libraries only, see [Android: JitPack for Tap's libraries only](JITPACK.md).
 
-### Android: JitPack for Tap's libraries only
+### Fonts
 
-Card-Android and the Tap libraries it uses are published on [JitPack](https://jitpack.io), under
-the group `com.github.Tap-Payments`. React Native adds JitPack to every Android app by default and
-lets it serve any `com.github.*` library. To use JitPack for Tap's libraries only, turn React
-Native's JitPack off in `android/gradle.properties`:
-
-```properties
-react.includeJitpackRepository=false
-```
-
-and add it back for Tap's group alone in `android/build.gradle`:
-
-```groovy
-allprojects {
-    repositories {
-        exclusiveContent {
-            forRepository { maven { url "https://www.jitpack.io" } }
-            filter { includeGroup "com.github.Tap-Payments" }
-        }
-    }
-}
-```
-
-If another library in your app comes from JitPack, add its group with another `includeGroup` line.
-With `exclusiveContent`, Gradle also never looks for Tap's libraries in any other repository.
-
-## Bundled fonts and licences
-
-The native SDKs bundle the Lato, Roboto and Tajawal fonts for a few native labels, such as the
-"Powered by Tap" back label. The card form itself is a web page and does not use them. Their
-licences (SIL Open Font License 1.1 and Apache License 2.0) are in
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
-
-On Android you can leave the fonts out of your app; those labels then use the system font. In
-`android/app/build.gradle`:
-
-```groovy
-android {
-    androidResources {
-        // Setting a pattern replaces AGP's default list, so the defaults are repeated after "!*.ttf".
-        ignoreAssetsPattern "!*.ttf:!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"
-    }
-}
-```
-
-This removes every `.ttf` file under the app's `assets/`, including your own (for example icon
-fonts copied there), so check your APK and your app's text afterwards. A pattern with a wildcard in
-the middle, such as `Lato-*.ttf`, is not supported and removes nothing.
+> [!NOTE]
+> The native SDKs bundle the Lato, Roboto and Tajawal fonts for a few native labels. Their licences, and how to leave the fonts out of an Android app, are in [Bundled fonts and licences](BUNDLED_FONTS.md).
 
 # Import the dependency
 ```Ts
