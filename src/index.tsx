@@ -128,7 +128,7 @@ function TapCardView(
   const handleOnSuccess = ({
     nativeEvent: { data },
   }: NativeSyntheticEvent<{ data: Object }>) => {
-    onSuccess(data);
+    onSuccess?.(data);
   };
 
   const handleOnHeightChange = ({
@@ -136,11 +136,11 @@ function TapCardView(
   }: NativeSyntheticEvent<{ data: number }>) => {
     LayoutAnimation.spring();
     setHeight(data);
-    onHeightChange(data);
+    onHeightChange?.(data);
   };
 
   const handleOnReady = () => {
-    onReady();
+    onReady?.();
     setAddFlex(true);
     setTimeout(() => {
       setAddFlex(false);
@@ -148,29 +148,29 @@ function TapCardView(
   };
 
   const handleOnFocus = () => {
-    onFocus();
+    onFocus?.();
   };
 
   const handleOnBinIdentification = ({
     nativeEvent: { data },
   }: NativeSyntheticEvent<{ data: Object }>) => {
-    onBinIdentification(data);
+    onBinIdentification?.(data);
   };
   const handleOnInvalidInput = ({
     nativeEvent: { data },
   }: NativeSyntheticEvent<{ data: boolean }>) => {
-    onInvalidInput(data);
+    onInvalidInput?.(data);
   };
   const handleOnError = ({
     nativeEvent: { data },
   }: NativeSyntheticEvent<{ data: object }>) => {
-    onError(data);
+    onError?.(data);
   };
 
   const handleOnChangeSaveCard = ({
     nativeEvent: { data },
   }: NativeSyntheticEvent<{ data: boolean }>) => {
-    onChangeSaveCard(data);
+    onChangeSaveCard?.(data);
   };
 
   const iosConfig = useMemo(() => {
