@@ -6,6 +6,7 @@
 
 RCT_EXPORT_VIEW_PROPERTY(color, NSString)
 RCT_EXPORT_VIEW_PROPERTY(config, NSDictionary)
+RCT_EXPORT_VIEW_PROPERTY(disableCopyAndCut, BOOL)
 RCT_EXPORT_VIEW_PROPERTY(onSuccess, RCTDirectEventBlock)
 RCT_EXPORT_VIEW_PROPERTY(onReadyCallback, RCTDirectEventBlock)
 RCT_EXPORT_VIEW_PROPERTY(onFocusCallback, RCTDirectEventBlock)
