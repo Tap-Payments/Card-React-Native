@@ -12,8 +12,9 @@ class CardSdkReactNativeViewManager: RCTViewManager {
     
     @objc func generateToken(_ node:NSNumber) {
       DispatchQueue.main.async {
-        let myLabel = self.bridge.uiManager.view(forReactTag: node) as! CardSdkReactNativeView
-        myLabel.generateToken()
+        // A stale tag, or one of another view type, is ignored instead of crashing the app.
+        guard let cardView = self.bridge.uiManager.view(forReactTag: node) as? CardSdkReactNativeView else { return }
+        cardView.generateToken()
       }
     }
     
