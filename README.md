@@ -294,6 +294,26 @@ const cardSdkRef =
 cardSdkRef.current.generateToken();
 ```
 
+### Copy and cut in the card fields
+
+From 1.1.0, the payer can't copy or cut text out of the card fields (card number, expiry, CVV, card
+holder name), on Android and iOS. Pasting still works. This is on by default. To allow copying:
+
+```Ts
+<TapCardView
+  style={{ width: '100%' }}
+  config={config}
+  disableCopyAndCut={false}
+  onSuccess={onSuccess}
+/>
+```
+
+On iOS the setting needs Card-iOS 1.0.11, which Swift Package Manager (`CARD_IOS_SPM=1`) always
+uses. With CocoaPods, list Tap's spec repo in your `ios/Podfile` (see [iOS: CocoaPods or Swift
+Package Manager](#ios-cocoapods-or-swift-package-manager)). With Card-iOS 1.0.10 from CocoaPods
+trunk, iOS ignores the setting and the payer can copy and cut. Changing the setting while the card
+form is shown reloads the form on iOS.
+
 # Advanced Integration
 ## Advanced Integration
 
