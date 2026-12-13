@@ -297,7 +297,7 @@ cardSdkRef.current.generateToken();
 
 ### Copy and cut in the card fields
 
-From 1.1.0, the payer can't copy or cut text out of the card fields (card number, expiry, CVV, card
+From card-react-native 1.0.11, the payer can't copy or cut text out of the card fields (card number, expiry, CVV, card
 holder name), on Android and iOS. Pasting still works. This is on by default. To allow copying:
 
 ```Ts
