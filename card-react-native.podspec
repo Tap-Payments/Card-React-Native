@@ -17,10 +17,12 @@ Pod::Spec.new do |s|
   s.source_files = "ios/**/*.{h,m,mm,swift}"
 
   
-  # Card-iOS comes from CocoaPods by default. CocoaPods trunk became read-only in December 2026, so
-  # 1.0.10 is the last Card-iOS pod. Run `CARD_IOS_SPM=1 pod install` to take Card-iOS 1.0.11 from
-  # its Swift package instead (React Native's spm_dependency adds it to the Pods project).
-  card_ios_pod_version = '1.0.10'
+  # Card-iOS comes from CocoaPods by default. CocoaPods trunk became read-only in December 2026 and
+  # stops at 1.0.10; 1.0.11 is published to Tap's spec repo (https://github.com/Tap-Payments/PodSpecs).
+  # Apps whose Podfile lists that source get 1.0.11, the others keep 1.0.10. Run
+  # `CARD_IOS_SPM=1 pod install` to take Card-iOS 1.0.11 from its Swift package instead (React
+  # Native's spm_dependency adds it to the Pods project).
+  card_ios_pod_versions = ['>= 1.0.10', '<= 1.0.11']
   card_ios_spm_version = '1.0.11'
   add_card_ios = lambda do
     if ENV['CARD_IOS_SPM'] == '1'
@@ -33,7 +35,7 @@ Pod::Spec.new do |s|
         products: ['Card-iOS']
       )
     else
-      s.dependency 'Card-iOS', card_ios_pod_version
+      s.dependency 'Card-iOS', *card_ios_pod_versions
     end
   end
 
