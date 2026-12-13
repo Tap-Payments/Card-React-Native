@@ -3,6 +3,24 @@
 Tap Card React-Native Wrapper
 
 
+- [Introduction](#introduction)
+- [Sample Demo](#sample-demo)
+- [Step 1: Requirements](#step-1-requirements)
+- [Step 2: Get Your Public Keys](#step-2-get-your-public-keys)
+- [Step 3: Installation](#step-3-installation)
+  - [The pod is named CardReactNative](#the-pod-is-named-cardreactnative)
+  - [Using more than one Tap package](#using-more-than-one-tap-package)
+  - [Xcode 27 with React Native before 0.84](#xcode-27-with-react-native-before-084)
+  - [Android: JitPack for Tap's libraries only](#android-jitpack-for-taps-libraries-only)
+  - [Bundled fonts and licences](#bundled-fonts-and-licences)
+- [Import the dependency](#import-the-dependency)
+- [Step 4: Integrating Card-React-Native](#step-4-integrating-card-react-native)
+  - [Copy and cut in the card fields](#copy-and-cut-in-the-card-fields)
+- [Advanced Integration](#advanced-integration)
+- [TapCardView Callbacks](#tapcardview-callbacks)
+- [Parameters Reference](#parameters-reference)
+- [Expected Callbacks Responses](#expected-callbacks-responses)
+
 # Introduction[]()
 
 Before diving into the development process, it's essential to establish the prerequisites and criteria necessary for a successful build. In this step, we'll outline the specific iOS requirements, including the minimum SDK version and other important details you need to consider. Let's ensure your project is set up for success from the very beginning.
@@ -24,9 +42,8 @@ https://github.com/Tap-Payments/Card-React-Native/assets/121755223/5a926c3b-45f3
 | Minimum iOS | 15.0 |
 | React Native | 0.80 or later, with CocoaPods or `CARD_IOS_SPM`. |
 | Xcode | 15 or later |
-| Tested with | React Native 0.80.3, 0.82.1, 0.84.1, 0.88.2 and 0.89.0 and Expo SDK 54, 57 and 58, with CocoaPods and with `CARD_IOS_SPM=1`, alone and together with the other Tap packages, on Xcode 27.1; run on the iOS 27.0 and 18.5 simulators. The example app in `example/` uses React Native 0.84.1. Details: https://claude.ai/artifact/Fr32bT5n1YCAPxnx5rz7sx |
 
-- -   A minimum  [Android SDK/API level](https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels)  of 24+
+-   A minimum [Android SDK/API level](https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels)  of 24+
 -  In order to be able to use card scanner functionality, please make sure you added the correct permission key-value in the iOS project info.plist.
     
     ```xml
@@ -76,6 +93,8 @@ Your app's `ios/Podfile` needs `platform :ios, '15.0'` or higher.
 
 ### iOS: CocoaPods or Swift Package Manager
 
+#### The pod is named CardReactNative
+
 > [!NOTE]
 > The pod is named `CardReactNative`; versions up to 1.0.9 called it `card-react-native`. Autolinking picks up the new name. Update your Podfile only if it names the pod or its target, for example in a `post_install` hook.
 
@@ -120,6 +139,8 @@ The podspec then uses React Native's `spm_dependency` to add the `Card-iOS` prod
 - The variable is read on every `pod install`. To avoid forgetting it, set it at the top of your Podfile: `ENV['CARD_IOS_SPM'] = '1'`.
 - Switching between CocoaPods and SPM needs a fresh `pod install`.
 
+#### Using more than one Tap package
+
 > [!IMPORTANT]
 > Use one route for all of Tap's React Native packages in the app. `card-react-native`, `checkout-react-native` and `@tap-payments/apple-pay-rn` share iOS libraries: all three use `TapCardVlidatorKit-iOS`, and Card-iOS and Checkout-IOS also share `TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`.
 >
@@ -127,8 +148,10 @@ The podspec then uses React Native's `spm_dependency` to add the `Card-iOS` prod
 > - **All on Swift Package Manager:** set `CARD_IOS_SPM`, `CHECKOUT_IOS_SPM` and `APPLE_PAY_IOS_SPM` for the packages the app uses (Expo: `"ios": { "spm": true }` on each plugin). Each package ships `ios/tap_spm.rb`, which then links the shared Swift packages once, from one of the pods, after your Podfile's `post_install`. Works with static libraries (React Native's default), `USE_FRAMEWORKS=static` and `USE_FRAMEWORKS=dynamic`; with dynamic frameworks the other Tap pods link the framework that holds the shared packages.
 > - **A mix** puts the shared libraries in the app twice; `pod install` warns with a `[Tap]` line.
 
+#### Xcode 27 with React Native before 0.84
+
 > [!NOTE]
-> **Xcode 27 with React Native before 0.84.** React Native's own `fmt` pod doesn't compile in C++20
+> React Native's own `fmt` pod doesn't compile in C++20
 > with Xcode 27 ("call to consteval function fmt::basic_format_string … is not a constant
 > expression"), with or without Tap's packages (seen on 0.80 and 0.82). Build it as C++17 in
 > your Podfile's `post_install`, after `react_native_post_install(...)`:
